@@ -71,10 +71,7 @@ fun PopularRecipeCard(
             ) {
                 Text(
                     text = title,
-                    style = MaterialTheme.typography.bodyLarge.copy(
-                        color = Color.White,
-                        fontWeight = FontWeight.Bold
-                    )
+                    style = MaterialTheme.typography.titleLarge
                 )
                 Text(
                     text = "Ready in $time",
