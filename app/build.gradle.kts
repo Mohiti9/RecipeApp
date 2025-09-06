@@ -2,8 +2,9 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.parcelize)
     alias(libs.plugins.ksp)
-//   alias (libs.plugins.android.hilt)
+   alias (libs.plugins.android.hilt)
 }
 
 android {
@@ -53,12 +54,12 @@ dependencies {
     implementation(libs.androidx.compose.material3)
 
     //Hilt
-//    implementation(libs.hilt.android)
-//    ksp(libs.hilt.android.compiler)
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.android.compiler)
 
     //Room Database
-//    implementation(libs.androidx.room.runtime)
-//    ksp(libs.androidx.room.compiler)
+    implementation(libs.androidx.room.runtime)
+    ksp(libs.androidx.room.compiler)
 
     //Navigation
     implementation(libs.androidx.hilt.navigation.compose)
