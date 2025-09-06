@@ -1,12 +1,12 @@
 package recipeassignment.navigation
 
 import androidx.compose.runtime.Composable
-import androidx.navigation.NavGraph
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import recipeassignment.ui.screens.FavouritesScreen
-import recipeassignment.ui.screens.HomeScreen
+import recipeassignment.ui.screens.RecipeDetails.RecipeDetailsScreen
+import recipeassignment.ui.screens.favourites.FavouritesScreen
+import recipeassignment.ui.screens.home.HomeScreen
 
 @Composable
 fun AppNavGraph(
@@ -21,6 +21,9 @@ fun AppNavGraph(
         }
         composable(Screen.Favorites.route) {
             FavouritesScreen()
+        }
+        composable(Screen.RecipeDetails.route) {
+            RecipeDetailsScreen()
         }
     }
 }
