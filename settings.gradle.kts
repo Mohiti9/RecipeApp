@@ -22,4 +22,3 @@ dependencyResolutionManagement {
 rootProject.name = "Recipe Assignment"
 include(":app")
 include(":data")
-include(":domain")

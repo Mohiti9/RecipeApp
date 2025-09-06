@@ -4,6 +4,7 @@ import com.recipe.data.api.ApiServices
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import okio.Timeout
@@ -13,7 +14,7 @@ import javax.inject.Singleton
 
 
 @Module
-@InstallIn(Singleton::class)
+@InstallIn(SingletonComponent::class)
 object NetworkModule {
     private const val REQUEST_TIMEOUT = 30L
     private const val BASE_URL = "https://www.google.com/"
