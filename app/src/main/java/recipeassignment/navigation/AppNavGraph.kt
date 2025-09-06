@@ -17,13 +17,13 @@ fun AppNavGraph(
         startDestination = Screen.Home.route
     ) {
         composable(Screen.Home.route) {
-            HomeScreen()
+            HomeScreen(navController)
         }
         composable(Screen.Favorites.route) {
-            FavouritesScreen()
+            FavouritesScreen(navController)
         }
         composable(Screen.RecipeDetails.route) {
-            RecipeDetailsScreen()
+            RecipeDetailsScreen(navController)
         }
     }
 }

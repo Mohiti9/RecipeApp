@@ -25,12 +25,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.recipeassignment.R
+import recipeassignment.ui.screens.home.model.Recipe
 
 @Composable
 fun PopularRecipeCard(
-    title: String = "Mohit Saini",
-    time: String =" 234 535j gkn",
-    imageRes: Int = 0, // or use Image URL with Coil
+    recipe: Recipe,
     modifier: Modifier = Modifier
 ) {
     Card(
@@ -46,7 +45,7 @@ fun PopularRecipeCard(
             // Background image
             Image(
                 painter = painterResource(id = R.drawable.image), // replace with Coil for URL
-                contentDescription = title,
+                contentDescription = recipe.name,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )
@@ -70,11 +69,11 @@ fun PopularRecipeCard(
                     .padding(8.dp)
             ) {
                 Text(
-                    text = title,
+                    text = recipe.name,
                     style = MaterialTheme.typography.titleLarge
                 )
                 Text(
-                    text = "Ready in $time",
+                    text = "Ready in ${recipe.timeToReady}",
                     style = MaterialTheme.typography.bodySmall.copy(
                         color = Color.White.copy(alpha = 0.8f)
                     )
@@ -84,12 +83,10 @@ fun PopularRecipeCard(
     }
 }
 
-@Preview
+
 @Composable
 fun RecipeCard(
-    title: String = "Mohit Saini",
-    time: String =" 234 535j gkn",
-    imageRes: Int = 0, // or use Image URL with Coil
+    recipe: Recipe,
     modifier: Modifier = Modifier
 ) {
     Card(
@@ -106,7 +103,7 @@ fun RecipeCard(
             // Background image
             Image(
                 painter = painterResource(id = R.drawable.image), // replace with Coil for URL
-                contentDescription = title,
+                contentDescription = recipe.name,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.weight(0.5f)
             )
@@ -117,14 +114,14 @@ fun RecipeCard(
                     .padding(8.dp)
             ) {
                 Text(
-                    text = title,
+                    text = recipe.name,
                     style = MaterialTheme.typography.bodyLarge.copy(
                         color = Color.White,
                         fontWeight = FontWeight.Bold
                     )
                 )
                 Text(
-                    text = "Ready in $time",
+                    text = "Ready in ${recipe.timeToReady}",
                     style = MaterialTheme.typography.bodySmall.copy(
                         color = Color.White.copy(alpha = 0.8f)
                     )
