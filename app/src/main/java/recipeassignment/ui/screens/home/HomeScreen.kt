@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
@@ -26,22 +27,32 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavController
+import recipeassignment.ui.screens.home.model.Recipe
 import recipeassignment.ui.utils.PopularRecipeCard
 import recipeassignment.ui.utils.RecipeCard
+import recipeassignment.ui.screens.home.HomeViewModel
 
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen() {
+fun HomeScreen(
+    navController: NavController,
+    homeViewModel: HomeViewModel = hiltViewModel()
+) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
 
-    val bottomTabs = listOf("Home","Favourite")
+    val uiState by homeViewModel.uiState.collectAsStateWithLifecycle()
+
     Scaffold(
         topBar = {
             LargeTopAppBar(
@@ -64,11 +75,11 @@ fun HomeScreen() {
             contentPadding = innerPadding,
             modifier = Modifier.fillMaxSize()
         ) {
-            item{
-                PopularRecipe()
+            item {
+                PopularRecipe(uiState.popularRecipes)
             }
-            items(10) { index ->
-                RecipeCard()
+            itemsIndexed(uiState.allRecipes) { index ,recipe->
+                RecipeCard(recipe)
             }
         }
     }
@@ -136,7 +147,7 @@ private fun TopBarContent(collapsedFraction: Float) {
 
 
 @Composable
-private fun PopularRecipe(){
+private fun PopularRecipe(popularRecipes: List<Recipe>) {
     Column {
         Text(
             text = "Popular Recipe",
@@ -144,8 +155,8 @@ private fun PopularRecipe(){
         )
 
         LazyRow {
-            items(10) { index ->
-                PopularRecipeCard()
+            itemsIndexed(popularRecipes) { index,recipe ->
+                PopularRecipeCard(recipe)
             }
         }
     }

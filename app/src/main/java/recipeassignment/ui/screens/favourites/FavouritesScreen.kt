@@ -6,11 +6,12 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavController
 import recipeassignment.ui.utils.RecipeCard
 
 
 @Composable
-fun FavouritesScreen() {
+fun FavouritesScreen(navController: NavController) {
 
     Scaffold(
         topBar = {
@@ -22,7 +23,7 @@ fun FavouritesScreen() {
             modifier = Modifier.padding(paddingValues)
         ){
             items(10){
-                RecipeCard()
+               // RecipeCard()
             }
         }
     }
