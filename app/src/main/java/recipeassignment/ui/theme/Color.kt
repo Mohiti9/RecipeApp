@@ -13,4 +13,6 @@ val Pink40 = Color(0xFF7D5260)
 val TextColorPrimary = Color.Black
 val TextColorSecondary = Color(0xFF495362)
 
+val CardBackgroundColor = Color(0xFFE7F0F8)
+
 val BackgroundColorPrimary = Color.White

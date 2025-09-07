@@ -15,21 +15,30 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.recipeassignment.R
 import recipeassignment.ui.utils.BottomSheet
 import recipeassignment.ui.utils.CustomImageButton
@@ -131,4 +140,43 @@ fun RecipeDetailScreen(navController: NavController) {
             )
         }
     )
+
+
+
+            @Composable
+            fun InfoCard(
+                title: String,
+                value: String,
+                modifier: Modifier = Modifier,
+                width: Dp = 120.dp,
+                height: Dp = 80.dp,
+                titleStyle: TextStyle = TextStyle(fontSize = 16.sp, color = Color.Gray),
+                valueStyle: TextStyle = TextStyle(fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Color(0xFFFF6600)),
+                shape: androidx.compose.foundation.shape.CornerBasedShape = MaterialTheme.shapes.medium,
+                elevation: Dp = 4.dp,
+                backgroundColor: Color = MaterialTheme.colorScheme.surface,
+                contentPadding: Dp = 8.dp
+            ) {
+                Card(
+                    modifier = modifier
+                        .width(width)
+                        .height(height),
+                    shape = shape,
+                    colors = CardDefaults.cardColors(containerColor = backgroundColor),
+                    elevation = CardDefaults.cardElevation(elevation)
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(contentPadding),
+                        verticalArrangement = Arrangement.Center,
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Text(text = title, style = titleStyle)
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(text = value, style = valueStyle)
+                    }
+                }
+            }
+
 }
