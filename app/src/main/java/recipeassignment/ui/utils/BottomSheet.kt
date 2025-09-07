@@ -118,7 +118,7 @@ private fun ButtonWithIcon(
         colors = ButtonDefaults.buttonColors(
             containerColor = Color.Red
         ),
-        shape = RoundedCornerShape(8.dp),
+        shape = RoundedCornerShape(12.dp),
         onClick = {
             onButtonClick()
         }

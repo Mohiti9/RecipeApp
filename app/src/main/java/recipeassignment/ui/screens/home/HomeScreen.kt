@@ -1,24 +1,24 @@
 package recipeassignment.ui.screens.home
 
-import android.util.Log
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -26,6 +26,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -39,15 +40,17 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -55,13 +58,16 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.NavController
 import com.example.recipeassignment.R
-import com.recipe.data.entity.RecipeEntity
+import com.example.recipeassignment.ui.theme.BackgroundColorPrimary
+import com.example.recipeassignment.ui.theme.BorderColor
 import recipeassignment.navigation.Screen
 import recipeassignment.ui.screens.home.model.BottomSheetState
 import recipeassignment.ui.screens.home.model.HomeUiEvents
 import recipeassignment.ui.screens.home.model.Recipe
+import recipeassignment.ui.screens.recipeDetails.InfoCard
+import recipeassignment.ui.screens.recipeDetails.NativeUrlImage
 import recipeassignment.ui.utils.BottomSheet
-import androidx.compose.foundation.layout.Arrangement
+import recipeassignment.ui.utils.CustomImageButton
 import recipeassignment.ui.utils.PopularRecipeCard
 import recipeassignment.ui.utils.RecipeCard
 
@@ -97,9 +103,6 @@ fun HomeScreen(
         topBar = {
             CenterAlignedTopAppBar(
                 title = {
-                    /*TopBarContent(
-                        collapsedFraction = scrollBehavior.state.collapsedFraction
-                    )*/
                     GreetingContent(scrollBehavior.state.collapsedFraction)
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -197,7 +200,56 @@ fun HomeScreen(
                     homeViewModel.updateBottomSheet(null)
                 },
                 content = {
-                    Text(text = "Search result")
+
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = 16.dp, top = 22.dp, end = 16.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = state.recipe.title,
+                            color = Color.Black,
+                            style = MaterialTheme.typography.titleLarge,
+                            fontSize = 24.sp,
+                            modifier = Modifier,
+
+                        )
+
+                        CustomImageButton(
+                            icon = Icons.Default.FavoriteBorder,
+                            border = BorderStroke(1.dp, BorderColor)
+                        ) {
+
+                        }
+                    }
+
+                    state.recipe.image?.let {
+                        NativeUrlImage(
+                            it, modifier = Modifier
+                                .fillMaxWidth()
+                                .height(240.dp)
+                                .padding(top = 22.dp)
+                        )
+                    }
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        InfoCard(
+                            title = "ReadyIn",
+                            value = state.recipe.readyInMinutes.toString() + " min"
+                        )
+                        InfoCard(title = "Servings", value = state.recipe.servings.toString())
+                        InfoCard(
+                            title = "Price/serving",
+                            value = state.recipe.pricePerServing.toString() ?: "222"
+                        )
+
+                    }
                 }
             )
         }
@@ -255,16 +307,24 @@ private fun TopBarSearchBox(
     searchQuery: String,
     onSearchQueryChanged: (String) -> Unit
 ) {
+    val focusManager = LocalFocusManager.current
+
     Column(
         modifier = Modifier
-            .background(Color.White) // stays pinned with white background
+            .background(Color.White)
             .padding(
                 top = WindowInsets.statusBars.asPaddingValues()
-                    .calculateTopPadding(), // ✅ pushes below status bar
+                    .calculateTopPadding(),
                 start = 16.dp,
                 end = 16.dp,
                 bottom = 8.dp
             )
+            .clickable(
+                indication = null,
+                interactionSource = remember { MutableInteractionSource() }
+            ) {
+                focusManager.clearFocus()
+            }
     ) {
         OutlinedTextField(
             value = searchQuery,
@@ -292,7 +352,11 @@ private fun TopBarSearchBox(
 
 @Composable
 private fun PopularRecipe(popularRecipes: List<Recipe>, onRecipeClick: (recipeId: Int) -> Unit) {
-    Column {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(BackgroundColorPrimary)
+    ) {
         if (popularRecipes.isNotEmpty()) {
             Text(
                 text = "Popular Recipe",

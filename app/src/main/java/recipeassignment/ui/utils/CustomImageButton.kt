@@ -1,5 +1,6 @@
 package recipeassignment.ui.utils
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.padding
@@ -20,6 +21,7 @@ fun CustomImageButton(
     modifier: Modifier = Modifier,
     icon: ImageVector = Icons.AutoMirrored.Filled.ArrowBack,
     tint: Color = Color.Unspecified,
+    border : BorderStroke? = null,
     onClick: () -> Unit
 ) {
     Surface(
@@ -28,6 +30,7 @@ fun CustomImageButton(
         },
         color = BackgroundColorPrimary,
         shape = RoundedCornerShape(8.dp),
+        border = border
     ) {
         Icon(
             imageVector = icon,

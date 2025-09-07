@@ -16,3 +16,5 @@ val TextColorSecondary = Color(0xFF495362)
 val CardBackgroundColor = Color(0xFFE7F0F8)
 
 val BackgroundColorPrimary = Color.White
+val BorderColor = Color(0xFFD1D8E0)
+val BorderColorSecondary = Color(0xFFE7F0F8)

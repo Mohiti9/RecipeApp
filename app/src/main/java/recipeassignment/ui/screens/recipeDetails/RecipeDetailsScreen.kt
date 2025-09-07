@@ -45,16 +45,13 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import recipeassignment.ui.screens.recipeDetails.model.Equipment
-import recipeassignment.ui.utils.BottomSheet
 import recipeassignment.ui.utils.CustomCircularImageWithText
 import recipeassignment.ui.utils.CustomImageButton
-import recipeassignment.ui.utils.LazyColumnCustom
 import java.net.URL
 
 

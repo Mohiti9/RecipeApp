@@ -33,6 +33,7 @@ import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.example.recipeassignment.R
 import com.example.recipeassignment.ui.theme.BackgroundColorPrimary
+import com.example.recipeassignment.ui.theme.BorderColorSecondary
 import recipeassignment.ui.screens.home.model.Recipe
 import recipeassignment.ui.screens.recipeDetails.NativeUrlImage
 
@@ -122,7 +123,7 @@ fun RecipeCard(
         colors = CardDefaults.cardColors(
             containerColor = BackgroundColorPrimary
         ),
-        border = BorderStroke(1.dp, Color(0xFFE7F0F8)),
+        border = BorderStroke(1.dp, BorderColorSecondary),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Row(

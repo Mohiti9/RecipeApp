@@ -34,8 +34,6 @@ import javax.inject.Inject
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
-    private val repository: HomeRepository,
-    private val apiRepository: RecipeListRepository,
     private val localDbRepository: LocalDbRecipesRepository
 ) : ViewModel() {
 
@@ -131,6 +129,12 @@ class HomeViewModel @Inject constructor(
                             }
                     )
                 }
+        }
+    }
+
+    fun onFavoriteClick(recipeId: Int){
+        viewModelScope.launch(Dispatchers.IO) {
+            localDbRepository.setFavorite(recipeId , true)
         }
     }
 
