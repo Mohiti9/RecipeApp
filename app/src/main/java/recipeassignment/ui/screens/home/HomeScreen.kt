@@ -27,6 +27,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -35,12 +36,17 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.NavController
+import recipeassignment.navigation.Screen
 import recipeassignment.ui.screens.home.model.Recipe
 import recipeassignment.ui.utils.PopularRecipeCard
 import recipeassignment.ui.utils.RecipeCard
 import recipeassignment.ui.screens.home.HomeViewModel
+import recipeassignment.ui.screens.home.model.HomeUiEvents
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -52,6 +58,19 @@ fun HomeScreen(
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
 
     val uiState by homeViewModel.uiState.collectAsStateWithLifecycle()
+    val lifecycleOwner = LocalLifecycleOwner.current
+
+    LaunchedEffect(Unit) {
+        lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            homeViewModel.uiEvent.collect {events ->
+                when(events){
+                    is HomeUiEvents.NavigateToRecipeDetails -> {
+                        navController.navigate(events.route)
+                    }
+                }
+            }
+        }
+    }
 
     Scaffold(
         topBar = {
@@ -76,9 +95,16 @@ fun HomeScreen(
             modifier = Modifier.fillMaxSize()
         ) {
             item {
-                PopularRecipe(uiState.popularRecipes)
+                PopularRecipe(
+                    uiState.popularRecipes,
+                    onRecipeClick = {
+                        homeViewModel.onRecipeClick(
+                            Screen.RecipeDetails.route
+                        )
+                    }
+                )
             }
-            itemsIndexed(uiState.allRecipes) { index ,recipe->
+            itemsIndexed(uiState.allRecipes) { index, recipe ->
                 RecipeCard(recipe)
             }
         }
@@ -147,7 +173,7 @@ private fun TopBarContent(collapsedFraction: Float) {
 
 
 @Composable
-private fun PopularRecipe(popularRecipes: List<Recipe>) {
+private fun PopularRecipe(popularRecipes: List<Recipe>, onRecipeClick: () -> Unit) {
     Column {
         Text(
             text = "Popular Recipe",
@@ -155,8 +181,8 @@ private fun PopularRecipe(popularRecipes: List<Recipe>) {
         )
 
         LazyRow {
-            itemsIndexed(popularRecipes) { index,recipe ->
-                PopularRecipeCard(recipe)
+            itemsIndexed(popularRecipes) { index, recipe ->
+                PopularRecipeCard(recipe, onRecipeClick = onRecipeClick)
             }
         }
     }
