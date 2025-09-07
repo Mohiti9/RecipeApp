@@ -1,5 +1,6 @@
 package com.recipe.data.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
@@ -7,6 +8,8 @@ import androidx.room.PrimaryKey
 data class IngredientEntity(
     @PrimaryKey(autoGenerate = true)
     val ingredientId: Int = 0, // Local PK
+
+    @ColumnInfo(name = "recipeId")
     val recipeId: Int,         // Foreign key reference to Recipe.id
     val id: Int?,
     val aisle: String?,

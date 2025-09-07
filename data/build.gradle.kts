@@ -41,7 +41,9 @@ dependencies {
 
     //Hilt
      implementation(libs.hilt.android)
-     ksp(libs.hilt.android.compiler)
+    implementation(libs.androidx.work.runtime.ktx)
+    implementation(libs.androidx.hilt.common)
+    ksp(libs.hilt.android.compiler)
 
     //Room Database
     implementation(libs.androidx.room.runtime)

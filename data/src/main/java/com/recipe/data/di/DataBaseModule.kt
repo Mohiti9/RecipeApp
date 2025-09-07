@@ -3,9 +3,11 @@ package com.recipe.data.di
 import android.content.Context
 import androidx.room.Room
 import com.recipe.data.local.AppDataBase
+import com.recipe.data.local.dao.EquipmentDao
 import com.recipe.data.local.dao.IngredientDao
 import com.recipe.data.local.dao.InstructionDao
 import com.recipe.data.local.dao.RecipeDao
+import com.recipe.data.local.dao.SimilarRecipesDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -44,6 +46,19 @@ object DataBaseModule {
     @Singleton
     fun providesInstructionsDao(dataBase: AppDataBase): InstructionDao {
         return dataBase.instructionDao()
+    }
+
+
+    @Provides
+    @Singleton
+    fun providesSimilarRecipesDao(dataBase: AppDataBase): SimilarRecipesDao {
+        return dataBase.similarRecipesDao()
+    }
+
+    @Provides
+    @Singleton
+    fun providesEquipmentsDao(dataBase: AppDataBase): EquipmentDao {
+        return dataBase.equipmentDao()
     }
 
 
