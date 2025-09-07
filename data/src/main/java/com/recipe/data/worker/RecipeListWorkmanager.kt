@@ -5,7 +5,7 @@ import android.content.Context
 import androidx.hilt.work.HiltWorker
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
-import com.recipe.data.local.LocalDbRecipesRepository
+import com.recipe.data.repository.LocalDbRecipesRepository
 import com.recipe.data.mapper.toEntity
 import com.recipe.data.repository.RecipeListRepository
 import com.recipe.data.utils.API_KEY

@@ -1,4 +1,4 @@
-package com.recipe.data.local
+package com.recipe.data.repository
 
 import com.recipe.data.entity.RecipeEntity
 import com.recipe.data.entity.IngredientEntity
