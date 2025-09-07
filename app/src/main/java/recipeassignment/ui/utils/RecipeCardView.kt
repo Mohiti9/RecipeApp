@@ -1,5 +1,6 @@
 package recipeassignment.ui.utils
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -31,6 +32,7 @@ import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.example.recipeassignment.R
+import com.example.recipeassignment.ui.theme.BackgroundColorPrimary
 import recipeassignment.ui.screens.home.model.Recipe
 import recipeassignment.ui.screens.recipeDetails.NativeUrlImage
 
@@ -64,11 +66,9 @@ fun PopularRecipeCard(
                 modifier = Modifier.fillMaxSize()
             )*/
 
-            recipe.image?.let {
-                NativeUrlImage(
-                    it, modifier = Modifier
-                        .fillMaxSize())
-            }
+            NativeUrlImage(
+                recipe.image, modifier = Modifier
+                    .fillMaxSize())
 
 
             // Gradient overlay
@@ -111,16 +111,19 @@ fun PopularRecipeCard(
 fun RecipeCard(
     recipe: Recipe,
     modifier: Modifier = Modifier,
-    onRecipeClick: (recipeId : Int) -> Unit = {}
+    onRecipeClick: (recipeId : Int) -> Unit
 ) {
     Card(
         shape = RoundedCornerShape(12.dp),
         modifier = modifier.fillMaxWidth()
             .size(width = 160.dp, height = 140.dp)
-            .background(Color.White.copy(alpha = 0.6f))
             .padding(8.dp),
         onClick = {onRecipeClick(recipe.id)},
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+        colors = CardDefaults.cardColors(
+            containerColor = BackgroundColorPrimary
+        ),
+        border = BorderStroke(1.dp, Color(0xFFE7F0F8)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),

@@ -19,10 +19,14 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import recipeassignment.ui.screens.favourites.model.FavouriteUiEvents
+import recipeassignment.ui.screens.home.model.BottomSheetState
 import recipeassignment.ui.screens.home.model.HomeUiEvents
 import recipeassignment.ui.screens.home.model.HomeUiState
 import recipeassignment.ui.screens.home.model.Recipe
@@ -41,22 +45,46 @@ class HomeViewModel @Inject constructor(
         observeLocalRecipes()
     }
 
+    private fun observeSearch() {
+        viewModelScope.launch {
+            _homeUiState
+                .map { it.searchQuery }
+                .debounce(300)
+                .distinctUntilChanged()
+                .flatMapLatest { query ->
+                    when {
+                        query.isBlank() -> {
+                            flowOf(emptyList())
+                        }
+                        else -> {
+                            localDbRepository.searchRecipesByName(query)
+                        }
+                    }
+                }
+                .collect { results ->
+                    Log.d("HomeViewModel", "Search results: $results")
+
+                    _homeUiState.update { current ->
+                        current.copy(searchResult = results)
+                    }
+                }
+        }
+    }
+
+
+
     private val _homeUiState = MutableStateFlow(HomeUiState())
     val uiState = _homeUiState.asStateFlow()
     private val _uiEvent = MutableSharedFlow<HomeUiEvents>()
     val uiEvent = _uiEvent.asSharedFlow()
-    // 🔹 Search query state
-    private val _searchQuery = MutableStateFlow("")
-    val searchQuery = _searchQuery.asStateFlow()
-
-    // 🔹 Search results (only recipe names)
-    private val _searchResults = MutableStateFlow<List<RecipeEntity>>(emptyList())
-    val searchResults = _searchResults.asStateFlow()
 
 
     fun onSearchQueryChanged(query: String) {
-        _searchQuery.value = query
+        _homeUiState.update { uiState ->
+            uiState.copy(searchQuery = query)
+        }
         observeSearch()
+
     }
 
     fun onRecipeClick(route : String , recipeId : Int){
@@ -64,6 +92,19 @@ class HomeViewModel @Inject constructor(
             _uiEvent.emit(HomeUiEvents.NavigateToRecipeDetails(route , recipeId))
         }
     }
+
+    fun onSearchItemClick(recipe: RecipeEntity){
+        viewModelScope.launch {
+            _uiEvent.emit(HomeUiEvents.OnSearchItemClick(recipe))
+        }
+    }
+
+    fun updateBottomSheet(newState: BottomSheetState?){
+        _homeUiState.update { uiState->
+            uiState.copy(bottomSheetState = newState)
+        }
+    }
+
 
     private fun observeLocalRecipes() {
         viewModelScope.launch {
@@ -92,26 +133,5 @@ class HomeViewModel @Inject constructor(
                 }
         }
     }
-
-
-    private fun observeSearch() {
-        viewModelScope.launch {
-            _searchQuery
-                .debounce(300)
-                .distinctUntilChanged()
-                .flatMapLatest { query ->
-                    if (query.isBlank()) {
-                        flowOf(emptyList())
-                    } else {
-                        localDbRepository.searchRecipesByName(query)
-                    }
-                }
-                .collect { results ->
-                    Log.d("HomeViewModel", "Search results: $results")
-                    _searchResults.value = results
-                }
-        }
-    }
-
 
 }

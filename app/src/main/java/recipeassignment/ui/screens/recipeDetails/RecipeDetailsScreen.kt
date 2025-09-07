@@ -1,51 +1,44 @@
 package recipeassignment.ui.screens.recipeDetails
 
 import android.graphics.BitmapFactory
-import android.util.Log
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.navigation.NavController
-
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -54,20 +47,15 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
-import coil3.compose.AsyncImage
-import coil3.request.ImageRequest
-import coil3.request.crossfade
-import com.example.recipeassignment.R
+import androidx.navigation.NavController
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import recipeassignment.ui.screens.recipeDetails.model.Equipment
 import recipeassignment.ui.utils.BottomSheet
+import recipeassignment.ui.utils.CustomCircularImageWithText
 import recipeassignment.ui.utils.CustomImageButton
 import recipeassignment.ui.utils.LazyColumnCustom
 import java.net.URL
-import androidx.compose.runtime.collectAsState
-import recipeassignment.ui.screens.recipeDetails.model.Equipment
-import recipeassignment.ui.utils.CustomCircularImageWithText
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -80,9 +68,10 @@ fun RecipeDetailScreen(
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
 
     val uiState by recipeDetailViewModel.uiState.collectAsStateWithLifecycle()
-    val lifecycleOwner = LocalLifecycleOwner.current
 
-    recipeDetailViewModel.loadRecipe(recipeId)
+   LaunchedEffect(Unit) {
+       recipeDetailViewModel.loadRecipe(recipeId)
+   }
 
     Scaffold(
         topBar = {
@@ -146,7 +135,7 @@ fun RecipeDetailScreen(
 //                    placeholder = painterResource(R.drawable.placeholder),
                     error = painterResource(R.drawable.image),
                     contentScale = ContentScale.Crop,
-                    modifier = Modifier
+                    modifier = ModifierA
                         .fillMaxWidth()
                         .height(240.dp)
                 )*/
@@ -211,34 +200,10 @@ fun RecipeDetailScreen(
             }
         }
     }
-
-    BottomSheet(
-        buttonText = "RAHUL",
-        onButtonClick = {},
-        content = {
-            LazyColumnCustom(
-                modifier = Modifier
-                    .fillMaxWidth(),
-                items = listOf(1, 2, 3,4,5,6,7,8,9,0,),
-                content = { index, item ->
-                    Text(text = "Number : $item")
-                },
-                emptyListContent = {}
-            )
-
-        }
-    )
-
-
-
-
-
 }
 
 @Composable
 fun IngredientsLazyRow(ingredientsList : List<Equipment>) {
-
-
     LazyRow(
         modifier = Modifier
             .fillMaxWidth()

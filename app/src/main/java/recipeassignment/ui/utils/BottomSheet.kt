@@ -1,6 +1,5 @@
 package recipeassignment.ui.utils
 
-import android.graphics.drawable.Icon
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -12,18 +11,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.KeyboardArrowRight
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
@@ -34,7 +29,6 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.recipeassignment.ui.theme.BackgroundColorPrimary
@@ -44,15 +38,20 @@ import kotlinx.coroutines.launch
 @Composable
 fun BottomSheet(
     sheetState: SheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-    buttonText: String,
+    buttonText: String? = null,
     content: @Composable (() -> Unit),
-    onButtonClick: () -> Unit,
+    onButtonClick: () -> Unit ={},
+    onIconClick: () -> Unit = {},
     icon: ImageVector = Icons.Default.Close,
-    iconArrangement: Arrangement.HorizontalOrVertical = Arrangement.Center
+    iconArrangement: Arrangement.Horizontal = Arrangement.Start
 ) {
 
     val coroutineScope = rememberCoroutineScope()
-
+    val closeSheet : ()->Unit={
+        coroutineScope.launch {
+            sheetState.hide()
+        }
+    }
 
     ModalBottomSheet(
         modifier = Modifier.fillMaxWidth(),
@@ -75,9 +74,8 @@ fun BottomSheet(
                         .background(Color.Black, CircleShape)
                         .padding(8.dp)
                         .clickable {
-                            coroutineScope.launch {
-                                sheetState.hide()
-                            }
+                            closeSheet()
+                            onIconClick()
                         },
                     colorFilter = ColorFilter.tint(Color.White)
                 )
@@ -92,7 +90,12 @@ fun BottomSheet(
 
             content()
 
-            ButtonWithIcon(buttonText, onButtonClick)
+            if (buttonText != null) {
+                ButtonWithIcon(buttonText, onButtonClick = {
+                    closeSheet()
+                    onButtonClick()
+                })
+            }
         }
 
 
