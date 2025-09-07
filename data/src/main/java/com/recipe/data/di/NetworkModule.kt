@@ -1,6 +1,10 @@
 package com.recipe.data.di
 
 import com.recipe.data.api.ApiServices
+import com.recipe.data.local.dao.RecipeDao
+import com.recipe.data.local.dao.RecipeDetailsDao
+import com.recipe.data.repository.LocalDbRecipesRepository
+import com.recipe.data.repository.RecipeListRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -9,6 +13,7 @@ import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import okio.Timeout
 import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
 import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
 
@@ -47,6 +52,7 @@ object NetworkModule {
         return Retrofit.Builder()
             .client(okHttpClient)
             .baseUrl(BASE_URL)
+            .addConverterFactory(GsonConverterFactory.create()) // <-- Add this
             .build()
     }
 
@@ -56,6 +62,22 @@ object NetworkModule {
         retrofit: Retrofit
     ): ApiServices {
         return retrofit.create(ApiServices::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideRecipeListRepository(
+        apiService: ApiServices
+    ): RecipeListRepository {
+        return RecipeListRepository(apiService)
+    }
+
+    @Provides
+    @Singleton
+    fun provideLocalDbRepository(
+        recipeDao: RecipeDao , recipeDetailsDao: RecipeDetailsDao
+    ): LocalDbRecipesRepository {
+        return LocalDbRecipesRepository(recipeDao , recipeDetailsDao)
     }
 
 }

@@ -57,6 +57,7 @@ dependencies {
     //Hilt
     implementation(libs.hilt.android)
     implementation(libs.androidx.work.runtime.ktx)
+    implementation(libs.androidx.hilt.work)
     ksp(libs.hilt.android.compiler)
 
 
@@ -65,6 +66,8 @@ dependencies {
 
     //Viewmodel
     implementation(libs.androidx.lifecycle.viewmodel.compose)
+    ksp("androidx.hilt:hilt-compiler:1.2.0")
+    implementation("io.coil-kt.coil3:coil-compose:3.3.0")
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

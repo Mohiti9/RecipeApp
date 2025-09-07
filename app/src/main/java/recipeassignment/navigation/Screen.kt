@@ -10,7 +10,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 sealed class Screen(val route: String) {
     object Home : Screen("home")
     object Favorites : Screen("favorites")
-    object RecipeDetails : Screen("recipe_details")
+    object RecipeDetails : Screen("recipe_details/{recipeId}") {
+        fun createRoute(recipeId: Int) = "recipe_details/$recipeId"
+    }
 
     companion object {
         val allTabs = listOf(

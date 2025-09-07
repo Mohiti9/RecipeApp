@@ -34,7 +34,7 @@ suspend fun <T : Any, R> safeApiCall(
                 is UnknownHostException -> NetworkStatus.Error(UNKNOWN_HOST_EXCEPTION)
                 is SocketTimeoutException -> NetworkStatus.Error(SOCKET_TIME_OUT_EXCEPTION)
                 is HttpException -> NetworkStatus.Error("HTTP error: ${e.code()}", e.code())
-                else -> NetworkStatus.Error(UNKNOWN_NETWORK_EXCEPTION)
+                else -> NetworkStatus.Error(e.message ?: UNKNOWN_NETWORK_EXCEPTION)
             }
         }
     }

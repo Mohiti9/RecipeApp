@@ -12,9 +12,10 @@ import com.recipe.data.local.dao.EquipmentDao
 import com.recipe.data.local.dao.IngredientDao
 import com.recipe.data.local.dao.InstructionDao
 import com.recipe.data.local.dao.RecipeDao
+import com.recipe.data.local.dao.RecipeDetailsDao
 import com.recipe.data.local.dao.SimilarRecipesDao
 
-@Database(entities = [RecipeEntity::class, IngredientEntity::class, InstructionStepEntity::class , EquipmentEntity::class , SimilarRecipesEntity::class], version = 1, exportSchema = false)
+@Database(entities = [RecipeEntity::class, IngredientEntity::class, InstructionStepEntity::class , EquipmentEntity::class , SimilarRecipesEntity::class], version = 2, exportSchema = false)
 abstract class AppDataBase : RoomDatabase() {
 
     abstract fun recipeDao(): RecipeDao
@@ -22,6 +23,7 @@ abstract class AppDataBase : RoomDatabase() {
     abstract fun instructionDao(): InstructionDao
     abstract fun equipmentDao(): EquipmentDao
     abstract fun similarRecipesDao(): SimilarRecipesDao
+    abstract fun recipeDetailsDao(): RecipeDetailsDao
 
 
 }

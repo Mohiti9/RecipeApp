@@ -35,5 +35,7 @@ data class RecipeEntity(
     val summary: String?,
     val instructions: String?,
     val spoonacularScore: Double?,
-    val spoonacularSourceUrl: String?
+    val spoonacularSourceUrl: String?,
+    val isFavorite: Boolean = false
+
 )

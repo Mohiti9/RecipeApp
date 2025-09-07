@@ -2,9 +2,11 @@ package com.recipe.data.worker
 
 
 import android.content.Context
+import android.util.Log
 import androidx.hilt.work.HiltWorker
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
+import com.recipe.data.di.WorkerEntryPoint
 import com.recipe.data.repository.LocalDbRecipesRepository
 import com.recipe.data.mapper.toEntity
 import com.recipe.data.repository.RecipeListRepository
@@ -12,24 +14,31 @@ import com.recipe.data.utils.API_KEY
 import com.recipe.data.utils.NetworkStatus
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
+import dagger.hilt.EntryPoints
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 @HiltWorker
 class FetchRecipesWorker @AssistedInject constructor(
-    @Assisted appContext: Context,
-    @Assisted workerParams: WorkerParameters,
-    private val apiRepository: RecipeListRepository,
-    private val localDbRepository: LocalDbRecipesRepository
+    appContext: Context,
+    workerParams: WorkerParameters,
 ) : CoroutineWorker(appContext, workerParams) {
 
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
+
+        val entryPoint = EntryPoints.get(applicationContext, WorkerEntryPoint::class.java)
+        val apiRepository = entryPoint.apiRepository()
+        val localDbRepository = entryPoint.localDbRepository()
+        Log.d("fetchRecipes", "doWork: ")
         return@withContext try {
             // Step 1: Call API
             // Step 2: Save to local DB
-            when (val response = apiRepository.fetchRandomRecipes(apiKey = API_KEY)) {
+            val response = apiRepository.fetchRandomRecipes(apiKey = API_KEY)
+            println("Not getting")
+            response?.data?.recipes?.let { println("Listsize : ${it.size}" )}
+            when (response) {
                 is NetworkStatus.Success -> {
-                    val recipes = response.data
+                    val recipes = response.data?.recipes
                     recipes?.let {
                         it.forEach { recipe ->
                             localDbRepository.insertRecipe(recipe.toEntity())
@@ -57,7 +66,6 @@ class FetchRecipesWorker @AssistedInject constructor(
                     println("Error: ${response.errorMessage}")
                 }
             }
-
 
 
             Result.success()

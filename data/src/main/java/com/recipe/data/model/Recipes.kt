@@ -5,7 +5,7 @@ import com.google.gson.annotations.SerializedName
 
 data class Recipes (
 
-  @SerializedName("id"                       ) var id                       : Int?                            = null,
+  @SerializedName("id"                       ) var id                       : Int?                           = null,
   @SerializedName("image"                    ) var image                    : String?                         = null,
   @SerializedName("imageType"                ) var imageType                : String?                         = null,
   @SerializedName("title"                    ) var title                    : String?                         = null,

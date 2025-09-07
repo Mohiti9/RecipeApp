@@ -7,6 +7,7 @@ import com.recipe.data.local.dao.EquipmentDao
 import com.recipe.data.local.dao.IngredientDao
 import com.recipe.data.local.dao.InstructionDao
 import com.recipe.data.local.dao.RecipeDao
+import com.recipe.data.local.dao.RecipeDetailsDao
 import com.recipe.data.local.dao.SimilarRecipesDao
 import dagger.Module
 import dagger.Provides
@@ -59,6 +60,13 @@ object DataBaseModule {
     @Singleton
     fun providesEquipmentsDao(dataBase: AppDataBase): EquipmentDao {
         return dataBase.equipmentDao()
+    }
+
+
+    @Provides
+    @Singleton
+    fun providesRecipeDetailsDao(dataBase: AppDataBase): RecipeDetailsDao {
+        return dataBase.recipeDetailsDao()
     }
 
 

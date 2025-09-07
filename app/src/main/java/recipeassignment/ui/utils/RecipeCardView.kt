@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -21,12 +22,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
+import coil3.request.ImageRequest
+import coil3.request.crossfade
 import com.example.recipeassignment.R
 import recipeassignment.ui.screens.home.model.Recipe
+import recipeassignment.ui.screens.recipeDetails.NativeUrlImage
 
 @Composable
 fun PopularRecipeCard(
@@ -48,12 +54,22 @@ fun PopularRecipeCard(
             modifier = Modifier.fillMaxSize()
         ) {
             // Background image
-            Image(
-                painter = painterResource(id = R.drawable.image), // replace with Coil for URL
+            /*AsyncImage(
+                model = ImageRequest.Builder(LocalContext.current)
+                    .data(recipe.image)
+                    .crossfade(true)
+                    .build(),
                 contentDescription = recipe.name,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
-            )
+            )*/
+
+            recipe.image?.let {
+                NativeUrlImage(
+                    it, modifier = Modifier
+                        .fillMaxSize())
+            }
+
 
             // Gradient overlay
             Box(
@@ -75,7 +91,9 @@ fun PopularRecipeCard(
             ) {
                 Text(
                     text = recipe.name,
-                    style = MaterialTheme.typography.titleLarge
+                    style = MaterialTheme.typography.titleLarge.copy(
+                        color = Color.White.copy(alpha = 0.8f)
+                    )
                 )
                 Text(
                     text = "Ready in ${recipe.timeToReady}",
@@ -92,13 +110,16 @@ fun PopularRecipeCard(
 @Composable
 fun RecipeCard(
     recipe: Recipe,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onRecipeClick: (recipeId : Int) -> Unit = {}
 ) {
     Card(
         shape = RoundedCornerShape(12.dp),
         modifier = modifier.fillMaxWidth()
             .size(width = 160.dp, height = 140.dp)
+            .background(Color.White.copy(alpha = 0.6f))
             .padding(8.dp),
+        onClick = {onRecipeClick(recipe.id)},
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
         Row(
@@ -106,12 +127,25 @@ fun RecipeCard(
 
         ) {
             // Background image
-            Image(
+
+            /*AsyncImage(
+                model = recipe.image,  // URL string
+                contentDescription = recipe.name,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.weight(0.5f)
+            )*/
+
+            recipe.image?.let {
+                NativeUrlImage(
+                    it, modifier = Modifier
+                        .weight(0.5f))
+            }
+            /*Image(
                 painter = painterResource(id = R.drawable.image), // replace with Coil for URL
                 contentDescription = recipe.name,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.weight(0.5f)
-            )
+            )*/
 
             // Texts at bottom
             Column(
@@ -121,14 +155,14 @@ fun RecipeCard(
                 Text(
                     text = recipe.name,
                     style = MaterialTheme.typography.bodyLarge.copy(
-                        color = Color.White,
+                        color = Color.Black,
                         fontWeight = FontWeight.Bold
                     )
                 )
                 Text(
                     text = "Ready in ${recipe.timeToReady}",
                     style = MaterialTheme.typography.bodySmall.copy(
-                        color = Color.White.copy(alpha = 0.8f)
+                        color = Color.Black.copy(alpha = 0.8f)
                     )
                 )
             }
