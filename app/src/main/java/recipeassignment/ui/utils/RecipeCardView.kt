@@ -4,6 +4,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -26,12 +27,14 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.example.recipeassignment.R
+import com.example.recipeassignment.ui.theme.TextColorSecondary
 import com.example.recipeassignment.ui.theme.BackgroundColorPrimary
 import com.example.recipeassignment.ui.theme.BorderColorSecondary
 import recipeassignment.ui.screens.home.model.Recipe
@@ -128,7 +131,7 @@ fun RecipeCard(
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-
+            verticalAlignment = Alignment.CenterVertically
         ) {
             // Background image
 
@@ -154,19 +157,22 @@ fun RecipeCard(
             // Texts at bottom
             Column(
                 modifier = Modifier.weight(1f)
-                    .padding(8.dp)
+                    .padding(8.dp),
+                verticalArrangement = Arrangement.Center
             ) {
                 Text(
                     text = recipe.name,
                     style = MaterialTheme.typography.bodyLarge.copy(
                         color = Color.Black,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Start
                     )
                 )
                 Text(
                     text = "Ready in ${recipe.timeToReady}",
                     style = MaterialTheme.typography.bodySmall.copy(
-                        color = Color.Black.copy(alpha = 0.8f)
+                        color = TextColorSecondary.copy(alpha = 0.8f),
+                        textAlign = TextAlign.Start
                     )
                 )
             }

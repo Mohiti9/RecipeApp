@@ -20,7 +20,7 @@ class MainApplication : Application() , Configuration.Provider {
 
     override fun onCreate() {
         super.onCreate()
-//        scheduleRecipeListWork(applicationContext)
+        scheduleRecipeListWork(applicationContext)
     }
 
     private fun scheduleRecipeListWork(context: Context) {

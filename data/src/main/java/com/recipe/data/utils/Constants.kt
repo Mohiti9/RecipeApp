@@ -1,7 +1,7 @@
 package com.recipe.data.utils
 
 const val BASE_URL = "https://api.football-data.org/v2/"
-const val API_KEY = "ecd13f07da7e4a34a0f634dcbb85ca50"
+const val API_KEY = "YOUR_API_KEY_HERE"
 
 // Network Messages
 const val SOCKET_TIME_OUT_EXCEPTION = "Request timed out while trying to connect. Please try again."

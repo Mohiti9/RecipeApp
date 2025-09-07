@@ -40,10 +40,10 @@ class LocalDbRecipesRepository @Inject constructor(
     suspend fun getAllRecipesWithDetails(): List<RecipeWithDetails> =
         dao.getAllRecipesWithDetails()
 
-    suspend fun getAllEquipments(recipeId: Int) : Flow<List<EquipmentEntity>> =
+     fun getAllEquipments(recipeId: Int) : Flow<List<EquipmentEntity>> =
         dao.getAllEquipments(recipeId)
 
-    suspend fun getAllIngredients(recipeId: Int) : Flow<List<IngredientEntity>> =
+     fun getAllIngredients(recipeId: Int) : Flow<List<IngredientEntity>> =
         dao.getAllIngredients(recipeId)
 
     fun observeRecipeWithDetails(recipeId: Int): Flow<RecipeWithDetails?> =

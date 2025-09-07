@@ -1,6 +1,7 @@
 package recipeassignment.ui.screens.recipeDetails
 
 import android.graphics.BitmapFactory
+import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -168,13 +169,9 @@ fun RecipeDetailScreen(
             }
 
             item {
+                Log.d("Ingredients", uiState.ingredients?.size.toString() ?: "Test")
                 Text("Ingredients", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(16.dp))
-                Row(modifier = Modifier.padding(start = 16.dp)) {
-                    Text("🧅 Onion  ")
-                    Text("🧀 Paneer  ")
-                    Text("🧈 Butter  ")
-                    Text("🌿 Ginger")
-                }
+                IngredientsLazyRow(uiState.ingredients ?: emptyList())
                 Spacer(Modifier.height(16.dp))
             }
 
@@ -185,6 +182,13 @@ fun RecipeDetailScreen(
                     modifier = Modifier.padding(horizontal = 16.dp)
                 )
                 Spacer(Modifier.height(100.dp))
+            }
+
+            item {
+                Log.d("EquipmentD", "${uiState.equipment?.size}" ?: "Test")
+                Text("Equipment", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(16.dp))
+                EquipmentLazyRow(uiState.equipment ?: emptyList())
+                Spacer(Modifier.height(16.dp))
             }
 
             item {
@@ -218,7 +222,54 @@ fun IngredientsLazyRow(ingredientsList : List<Equipment>) {
             }
         }
     }
+
+    /*BottomSheet(
+        buttonText = "RAHUL",
+        onButtonClick = {},
+        content = {
+            LazyColumnCustom(
+                modifier = Modifier
+                    .fillMaxWidth(),
+                items = listOf(1, 2, 3,4,5,6,7,8,9,0,),
+                content = { index, item ->
+                    Text(text = "Number : $item")
+                },
+                emptyListContent = {}
+            )
+
+        }
+    )*/
+
+
+
+
+
 }
+
+
+@Composable
+fun EquipmentLazyRow(ingredientsList : List<Equipment>) {
+
+
+    LazyRow(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        itemsIndexed(ingredientsList) { index , ingredient ->
+            ingredient.image?.let {
+                ingredient.title?.let { it1 ->
+                    CustomCircularImageWithText(
+                        imageRes = it,
+                        label = it1
+                    )
+                }
+            }
+        }
+    }
+}
+
 
 @Composable
 fun InfoCard(

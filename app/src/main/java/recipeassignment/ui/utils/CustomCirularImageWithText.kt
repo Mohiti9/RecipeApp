@@ -50,7 +50,7 @@ fun CustomCircularImageWithText(
             .build(),
         contentDescription = label,
 //                    placeholder = painterResource(R.drawable.placeholder),
-        error = painterResource(R.drawable.image),
+        error = painterResource(R.drawable.no_image),
         contentScale = ContentScale.Crop,
         modifier = Modifier
             .fillMaxWidth()

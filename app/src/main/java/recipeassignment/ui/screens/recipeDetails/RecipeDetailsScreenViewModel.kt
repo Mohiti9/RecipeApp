@@ -1,5 +1,6 @@
 package recipeassignment.ui.screens.recipeDetails
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.recipe.data.model.Recipes
@@ -49,28 +50,32 @@ class RecipeDetailsScreenViewModel @Inject constructor(
 
             localDbRepository.getAllEquipments(recipeId)
                 .collect{ equipment ->
-                    _recipeDetailUiState.value = _recipeDetailUiState.value.copy(
-                        equipment = equipment.map {
-                            Equipment(
-                                image = it.image,
-                                title = it.name
-                            )
-                        }
-                    )
-
+                    Log.d("EquipmentV", equipment?.size.toString() ?: "Test")
+                    equipment?.let {
+                        _recipeDetailUiState.value = _recipeDetailUiState.value.copy(
+                            equipment = equipment.map {
+                                Equipment(
+                                    image = it.image,
+                                    title = it.name
+                                )
+                            }
+                        )
+                    }
                 }
 
             localDbRepository.getAllIngredients(recipeId)
-                .collect{ equipment ->
-                    _recipeDetailUiState.value = _recipeDetailUiState.value.copy(
-                        ingredients = equipment.map {
-                            Equipment(
-                                image = it.image,
-                                title = it.name
-                            )
-                        }
-                    )
-
+                .collect{ ingredients ->
+                    ingredients?.let {
+                        Log.d("IngredientsV", ingredients.size.toString() ?: "Test")
+                        _recipeDetailUiState.value = _recipeDetailUiState.value.copy(
+                            ingredients = ingredients.map {
+                                Equipment(
+                                    image = it.image,
+                                    title = it.name
+                                )
+                            }
+                        )
+                    }
                 }
 
 
