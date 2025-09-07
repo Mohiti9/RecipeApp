@@ -2,6 +2,7 @@ package recipeassignment.ui.utils
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -30,13 +31,17 @@ import recipeassignment.ui.screens.home.model.Recipe
 @Composable
 fun PopularRecipeCard(
     recipe: Recipe,
+    onRecipeClick:()-> Unit,
     modifier: Modifier = Modifier
 ) {
     Card(
         shape = RoundedCornerShape(12.dp),
         modifier = modifier
             .size(width = 160.dp, height = 140.dp)
-            .padding(8.dp),
+            .padding(8.dp)
+            .clickable{
+                onRecipeClick()
+            },
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
         Box(

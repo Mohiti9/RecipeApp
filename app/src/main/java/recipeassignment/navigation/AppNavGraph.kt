@@ -4,9 +4,9 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import recipeassignment.ui.screens.RecipeDetails.RecipeDetailsScreen
 import recipeassignment.ui.screens.favourites.FavouritesScreen
 import recipeassignment.ui.screens.home.HomeScreen
+import recipeassignment.ui.screens.recipeDetails.RecipeDetailScreen
 
 @Composable
 fun AppNavGraph(
@@ -23,7 +23,7 @@ fun AppNavGraph(
             FavouritesScreen(navController)
         }
         composable(Screen.RecipeDetails.route) {
-            RecipeDetailsScreen(navController)
+            RecipeDetailScreen(navController)
         }
     }
 }
